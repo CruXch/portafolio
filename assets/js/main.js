@@ -64,8 +64,10 @@ const datosProyectos = [
     descripcion: "Aplicación web que permite crear tomas de inventario cíclicas. Enfocada a una empresa del sector harinero (Luego le pongo mas texto)",
     caracteristicas: ["Varios tipos de usuarios", "Importación de archivos .csv", "Generación de reportes en PDF"],
     capturas: [
-      { src: "assets/img/proyectos/captura-1.webp", alt: "Foto de prueba" },
-      { src: "assets/img/proyectos/captura-1.webp", alt: "Foto de prueba" }
+      { src: "assets/img/proyectos/invenpro.webp", alt: "Foto de prueba" },
+      { src: "assets/img/proyectos/invenpro.webp", alt: "Foto de prueba" },
+      { src: "assets/img/proyectos/invenpro.webp", alt: "Foto de prueba" },
+      { src: "assets/img/proyectos/invenpro.webp", alt: "Foto de prueba" }
     ],
     repo: "https://github.com/"
   },
@@ -84,7 +86,6 @@ const datosProyectos = [
       { src: "assets/img/proyectos/captura-1.webp", alt: "Foto de prueba" },
       { src: "assets/img/proyectos/captura-1.webp", alt: "Foto de prueba" }
     ],
-    repo: "https://github.com/"
   },
 
 ]
@@ -97,6 +98,9 @@ if (listaProyectos) {
 
   // .map recorre datosProyectos y devuelve una LISTA con un texto HTML por proyecto
   const tarjetas = datosProyectos.map((proyecto) => {
+
+    //Se buscan las 3 tecnologias principales usadas para poner en la tarjeta antes de crear el html 
+    //dinámico de mas abajo del return
     const tecnologias = proyecto.tecnologias
 
       .slice(0, 3) // .slice(0, 3) -> toma solo las 3 primeras (el arreglo original no cambia)
@@ -177,12 +181,30 @@ if(dialogoModal && listaProyectos) {
       .map((caracteristica) => `<li>${caracteristica}</li>`)
       .join("")
     
+    galeriaModal.innerHTML = proyecto.capturas
+      .map((captura) => `<img src="${captura.src}" alt="${captura.alt}" >`)
+      .join("")
 
+    if(proyecto.repo) {
+      linkRepoModal.href = proyecto.repo
+      enlaceRepoModal.hidden = false     
+    } else {
+      enlaceRepoModal.hidden = true
+    }
+
+    if(proyecto.demo) {
+      linkDemoModal.href = proyecto.demo
+      enlaceDemoModal.hidden = false
+    } else {
+      enlaceDemoModal.hidden = true
+    }
+
+    bloqueEnlaces.hidden = !proyecto.repo && !proyecto.demo
+      
 
     dialogoModal.showModal()
     document.body.classList.add('modal-abierto')
 
-  
 
 
   })
