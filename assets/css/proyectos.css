@@ -244,15 +244,18 @@ body.modal-abierto {
   border: 1px solid var(--pr-color-borde);
   border-radius: 20px;
   font-family: var(--pr-fuente-texto);
+  overflow-y: auto;
 }
 
 .proyectos-modal-portada {
-  display: block;
+  display:flex;
   flex-shrink: 0;
-  width: 100%;
+  margin-top: 12rem;
+  margin: 2rem auto 0;
+  width: 85%;
   height: auto;
-  max-height: 45vh;
-  object-fit: cover;
+  max-height: 60vh;
+  border-radius: 30px;
 }
 
 /* botón X flotando sobre la portada */
@@ -297,7 +300,6 @@ body.modal-abierto {
 .proyectos-modal-cuerpo {
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
   padding: 1.75rem 2rem 2rem;
 }
 
@@ -312,7 +314,7 @@ body.modal-abierto {
 }
 
 .proyectos-modal-bloque {
-  margin-bottom: 2rem;
+  margin-bottom: 3rem;
 }
 
 .proyectos-modal-subtitulo {
@@ -373,6 +375,10 @@ body.modal-abierto {
   height: auto;
   border: 1px solid var(--pr-color-etiqueta-borde);
   border-radius: 12px;
+}
+
+.proyectos-modal-enlaces {
+  padding-bottom: 2rem;
 }
 
 .proyectos-modal-lista-enlaces a {
