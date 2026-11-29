@@ -141,6 +141,7 @@ const dialogoModal = document.querySelector(".proyectos-modal")
 if(dialogoModal && listaProyectos) {
 
   const portadaModal = dialogoModal.querySelector(".proyectos-modal-portada")
+  const botonCerrar = dialogoModal.querySelector(".proyectos-modal-cerrar")
   const tituloModal = dialogoModal.querySelector(".proyectos-modal-titulo")
   const tecnologiasModal = dialogoModal.querySelector(".proyectos-modal-lista-tecnologias")
   const parrafoModal = dialogoModal.querySelector(".proyectos-modal-parrafo")
@@ -205,8 +206,22 @@ if(dialogoModal && listaProyectos) {
     dialogoModal.showModal()
     document.body.classList.add('modal-abierto')
 
+    botonCerrar.addEventListener('click', () => {
+    dialogoModal.close()
+    })
 
+    dialogoModal.addEventListener('click', (evento) => {
+      if(evento.target === dialogoModal){
+        dialogoModal.close()
+      }
+    })
 
+    dialogoModal.addEventListener('close', () => {
+      document.body.classList.remove('modal-abierto')
+      if(botonQueAbrio) botonQueAbrio.focus()
+    })
   })
+
+  
 }
 
