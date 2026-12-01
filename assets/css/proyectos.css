@@ -8,7 +8,13 @@
    5. NOMBRE Y BOTÓN ESTIRADO
    6. DESCRIPCIÓN, TECNOLOGIAS Y VER MAS
    7. HOVER
-   8. MÓVIL
+   8. MODAL: CONTENEDOR Y FONDO
+   9. MODAL: CAJA, PORTADA Y X
+   10. MODAL: CUERPO
+   11. MODAL: LISTAS, TECNOLOGÍAS, CAPTURAS Y ENLACES
+   12. MODAL: HOVER
+   13. LIGHTBOX Y CAPTURAS
+   14. MÓVIL
    ========================================================================== */
 
 
@@ -187,27 +193,13 @@
 }
 
 
-/* 8. MÓVIL ------------------------------------------------------------ */
-@media (max-width: 768px) {
-  .proyectos {
-    padding: 5rem 1.25rem;
-  }
-
-  .proyectos-lista {
-    grid-template-columns: 1fr;
-  }
-}
 
 
 
 
 
-
-
-
-
-/* 9. MODAL: CONTENEDOR Y FONDO ------------------------------------------------------------ */
-/* Ojo: no pongas "display" en .proyectos-modal sin [open],
+/* 8. MODAL: CONTENEDOR Y FONDO ------------------------------------------------------------ */
+/* Ojo: no poner "display" en .proyectos-modal sin [open],
    porque el dialog se mostraría siempre. */
 .proyectos-modal {
   width: min(900px, 90vw);
@@ -232,7 +224,7 @@ body.modal-abierto {
   overflow: hidden;
 }
 
-/* 10. MODAL: CAJA, PORTADA Y X ------------------------------------------------------------ */
+/* 9. MODAL: CAJA, PORTADA Y X ------------------------------------------------------------ */
 .proyectos-modal-caja {
   position: relative;
   display: flex;
@@ -296,7 +288,7 @@ body.modal-abierto {
   outline-offset: 3px;
 }
 
-/* 11. MODAL: CUERPO (zona con scroll) ------------------------------------------------------------ */
+/* 10. MODAL: CUERPO ------------------------------------------------------------ */
 .proyectos-modal-cuerpo {
   flex: 1;
   min-height: 0;
@@ -332,7 +324,7 @@ body.modal-abierto {
   color: var(--pr-color-texto);
 }
 
-/* 12. MODAL: LISTAS, TECNOLOGÍAS, CAPTURAS Y ENLACES ------------------------------------------------------------ */
+/* 11. MODAL: LISTAS, TECNOLOGÍAS, CAPTURAS Y ENLACES ------------------------------------------------------------ */
 .proyectos-modal-lista {
   margin: 0;
   padding-left: 1.25rem;
@@ -399,7 +391,7 @@ body.modal-abierto {
   outline-offset: 3px;
 }
 
-/* 13. MODAL: HOVER ------------------------------------------------------------ */
+/* 12. MODAL: HOVER ------------------------------------------------------------ */
 @media (hover: hover) {
   .proyectos-modal-cerrar:hover {
     border-color: var(--pr-color-titulo);
@@ -411,7 +403,7 @@ body.modal-abierto {
   }
 }
 
-/* 14. LIGHTBOX Y CAPTURAS */
+/* 13. LIGHTBOX Y CAPTURAS */
 .proyectos-lightbox {
   width: 100%;
   height: 100%;
@@ -536,8 +528,16 @@ body.modal-abierto {
   }
 }
 
-/* 15. MÓVIL: (max-width: 768px) existente */
+/* 14. MÓVIL: (max-width: 768px) existente */
 @media (max-width: 768px) {
+  .proyectos {
+    padding: 5rem 1.25rem;
+  }
+
+  .proyectos-lista {
+    grid-template-columns: 1fr;
+  }
+
   .proyectos-modal {
     width: 96vw;
     max-height: 94svh;

@@ -51,7 +51,9 @@ document.addEventListener('click', (evento) =>{
 //-----------------------------------------------------------------------------------------------------------//
 
 
-//LÓGICA: GENERAR TARJETAS
+/* ==========================================================================
+   LÓGICA: GENERAR TARJETAS
+   ========================================================================== */
 //Información de cada tarjeta/modal. Cada objeto del arreglo es una tarjeta/modal
 const datosProyectos = [
   {
@@ -163,9 +165,6 @@ if(dialogoModal && listaProyectos) {
   const linkDemoModal = enlaceDemoModal.querySelector("a")
 
   // Bloques que se pueden ocultar si el proyecto no tiene ese dato
-  const bloqueTecnologias = dialogoModal.querySelector('[data-bloque="tecnologias"]')
-  const bloqueDescripcion = dialogoModal.querySelector('[data-bloque="descripcion"]')
-  const bloqueCaracteristicas = dialogoModal.querySelector('[data-bloque="caracteristicas"]')
   const bloqueCapturas = dialogoModal.querySelector('[data-bloque="capturas"]')
   const bloqueEnlaces = dialogoModal.querySelector('[data-bloque="enlaces"]')
 
