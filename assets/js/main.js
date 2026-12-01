@@ -65,7 +65,7 @@ const datosProyectos = [
     caracteristicas: ["Varios tipos de usuarios", "Importación de archivos .csv", "Generación de reportes en PDF"],
     capturas: [
       { src: "assets/img/proyectos/invenpro.webp", alt: "Foto de prueba" },
-      { src: "assets/img/proyectos/invenpro.webp", alt: "Foto de prueba" },
+      { src: "assets/img/ventana.webp", alt: "Foto de prueba" },
       { src: "assets/img/proyectos/invenpro.webp", alt: "Foto de prueba" },
       { src: "assets/img/proyectos/invenpro.webp", alt: "Foto de prueba" }
     ],
@@ -135,11 +135,19 @@ if (listaProyectos) {
 }
 
 
-//LÓGICA: GENERAR MODALES DE TARJETAS
+
+/* ==========================================================================
+   LÓGICA: MODAL DE PROYECTOS Y LIGHTBOX DE CAPTURAS
+   ========================================================================== */
+
+// Referencia al modal principal (el dialog de cada proyecto)
 const dialogoModal = document.querySelector(".proyectos-modal")
 
+// Todo el código del modal solo corre si existen el modal y la lista de tarjetas
 if(dialogoModal && listaProyectos) {
 
+  /* ---------- 1. REFERENCIAS DEL MODAL ---------- */
+  // Elementos que se rellenan con los datos del proyecto
   const portadaModal = dialogoModal.querySelector(".proyectos-modal-portada")
   const botonCerrar = dialogoModal.querySelector(".proyectos-modal-cerrar")
   const tituloModal = dialogoModal.querySelector(".proyectos-modal-titulo")
@@ -148,51 +156,91 @@ if(dialogoModal && listaProyectos) {
   const caracteristicasModal = dialogoModal.querySelector(".proyectos-modal-lista")
   const galeriaModal = dialogoModal.querySelector(".proyectos-modal-galeria")
 
+  // Los dos enlaces (li) y sus etiquetas a, para repo y demo
   const enlaceRepoModal = dialogoModal.querySelector('[data-enlace="repo"]')
   const enlaceDemoModal = dialogoModal.querySelector('[data-enlace="demo"]')
   const linkRepoModal = enlaceRepoModal.querySelector("a")
   const linkDemoModal = enlaceDemoModal.querySelector("a")
 
+  // Bloques que se pueden ocultar si el proyecto no tiene ese dato
   const bloqueTecnologias = dialogoModal.querySelector('[data-bloque="tecnologias"]')
   const bloqueDescripcion = dialogoModal.querySelector('[data-bloque="descripcion"]')
   const bloqueCaracteristicas = dialogoModal.querySelector('[data-bloque="caracteristicas"]')
   const bloqueCapturas = dialogoModal.querySelector('[data-bloque="capturas"]')
   const bloqueEnlaces = dialogoModal.querySelector('[data-bloque="enlaces"]')
 
-  let botonQueAbrio = null
+  /* ---------- 2. REFERENCIAS DEL LIGHTBOX ---------- */
+  // Segundo dialog, para ver las capturas en grande
+  const lightbox = document.querySelector(".proyectos-lightbox")
+  const imagenLightbox = lightbox.querySelector("img")
+  const botonCerrarLightbox = lightbox.querySelector(".proyectos-lightbox-cerrar")
+  const flechaAnterior = lightbox.querySelector(".proyectos-lightbox-anterior")
+  const flechaSiguiente = lightbox.querySelector(".proyectos-lightbox-siguiente")
 
+  /* ---------- 3. VARIABLES DE ESTADO ---------- */
+  // Capturas del proyecto abierto y posición de la que se está viendo
+  let capturasActuales = []
+  let indiceActual = 0
+
+  // Para devolver el foco al cerrar: tarjeta que abrió el modal
+  // y miniatura que abrió el lightbox
+  let botonQueAbrio = null
+  let capturaQueAbrio = null
+
+  /* ---------- 4. ABRIR Y RELLENAR EL MODAL ---------- */
+  // Un solo oyente en la lista: funciona con cualquier tarjeta
   listaProyectos.addEventListener("click", (evento) => {
+    // Busca el botón de la tarjeta pulsada; si no hay, no hace nada
     const boton = evento.target.closest(".proyecto-boton")
     if(!boton) return
-    
+
+    // Busca los datos del proyecto por su id; si no existe, no hace nada
     const proyecto = datosProyectos.find((p) => p.id === boton.dataset.proyecto)
     if(!proyecto) return
 
+    // Guarda la tarjeta y las capturas del proyecto abierto
     botonQueAbrio = boton
+    capturasActuales = proyecto.capturas || []
 
+    // Portada, título y descripción (texto simple)
     portadaModal.src = proyecto.imagen
     portadaModal.alt = proyecto.imagenAlt
     tituloModal.textContent = proyecto.nombre
     parrafoModal.textContent = proyecto.descripcion
-    
+
+    // Tecnologías y características: map crea los li, join los une en un texto
     tecnologiasModal.innerHTML = proyecto.tecnologias
       .map((tecnologia) => `<li>${tecnologia}</li>`)
       .join("")
     caracteristicasModal.innerHTML = proyecto.caracteristicas
       .map((caracteristica) => `<li>${caracteristica}</li>`)
       .join("")
-    
-    galeriaModal.innerHTML = proyecto.capturas
-      .map((captura) => `<img src="${captura.src}" alt="${captura.alt}" >`)
-      .join("")
 
+    // Capturas: cada una es un botón con su imagen (para poder ampliarla).
+    // Si no hay capturas, se oculta el bloque entero
+    if(proyecto.capturas && proyecto.capturas.length > 0) {
+      galeriaModal.innerHTML = proyecto.capturas
+        .map((captura, indice) => `
+          <button style="background:transparent; border:none;" class="proyectos-modal-captura" type="button"
+          data-indice="${indice}" aria-haspopup="dialog" aria-label="Ampliar captura ${indice + 1}">
+            <img src="${captura.src}" alt="${captura.alt}">
+          </button>
+        `)
+        .join("")
+      bloqueCapturas.hidden = false
+    } else {
+      bloqueCapturas.hidden = true
+    }
+
+    // Enlace al repositorio: se muestra solo si existe
     if(proyecto.repo) {
       linkRepoModal.href = proyecto.repo
-      enlaceRepoModal.hidden = false     
+      enlaceRepoModal.hidden = false
     } else {
       enlaceRepoModal.hidden = true
     }
 
+    // Enlace a la demo: se muestra solo si existe
     if(proyecto.demo) {
       linkDemoModal.href = proyecto.demo
       enlaceDemoModal.hidden = false
@@ -200,28 +248,101 @@ if(dialogoModal && listaProyectos) {
       enlaceDemoModal.hidden = true
     }
 
+    // Si no hay ni repo ni demo, se oculta el bloque "Enlaces" completo
     bloqueEnlaces.hidden = !proyecto.repo && !proyecto.demo
-      
 
+    // Abre el modal y bloquea el scroll del fondo
     dialogoModal.showModal()
     document.body.classList.add('modal-abierto')
-
-    botonCerrar.addEventListener('click', () => {
-    dialogoModal.close()
-    })
-
-    dialogoModal.addEventListener('click', (evento) => {
-      if(evento.target === dialogoModal){
-        dialogoModal.close()
-      }
-    })
-
-    dialogoModal.addEventListener('close', () => {
-      document.body.classList.remove('modal-abierto')
-      if(botonQueAbrio) botonQueAbrio.focus()
-    })
   })
 
-  
+  /* ---------- 5. CERRAR EL MODAL ---------- */
+  // Con la X
+  botonCerrar.addEventListener('click', () => {
+    dialogoModal.close()
+  })
+
+  // Con clic fuera de la caja (el dialog ocupa toda la pantalla)
+  dialogoModal.addEventListener('click', (evento) => {
+    if(evento.target === dialogoModal) {
+      dialogoModal.close()
+    }
+  })
+
+  // Se dispara siempre que el modal se cierra (X, Escape o clic fuera):
+  // quita el bloqueo del scroll y devuelve el foco a la tarjeta
+  dialogoModal.addEventListener('close', () => {
+    document.body.classList.remove('modal-abierto')
+    if(botonQueAbrio) botonQueAbrio.focus()
+  })
+
+  /* ---------- 6. LIGHTBOX: MOSTRAR CAPTURAS ---------- */
+  // Muestra la captura de la posición indicada. Es circular:
+  // desde la última pasa a la primera y al revés
+  const mostrarCaptura = (indice) => {
+    const total = capturasActuales.length
+    if(total === 0) return
+
+    indiceActual = (indice + total) % total
+
+    const captura = capturasActuales[indiceActual]
+    imagenLightbox.src = captura.src
+    imagenLightbox.alt = captura.alt
+
+    // El foco al cerrar vuelve a la miniatura de la captura actual
+    capturaQueAbrio = galeriaModal.querySelectorAll(".proyectos-modal-captura")[indiceActual]
+  }
+
+  // Al pulsar una miniatura: muestra esa captura y abre el lightbox
+  galeriaModal.addEventListener('click', (evento) => {
+    const botonCaptura = evento.target.closest(".proyectos-modal-captura")
+    if(!botonCaptura) return
+
+    mostrarCaptura(Number(botonCaptura.dataset.indice))
+
+    // Con una sola captura no tienen sentido las flechas
+    const variasCapturas = capturasActuales.length > 1
+    flechaAnterior.hidden = !variasCapturas
+    flechaSiguiente.hidden = !variasCapturas
+
+    lightbox.showModal()
+  })
+
+  /* ---------- 7. LIGHTBOX: NAVEGAR ---------- */
+  // Flechas en pantalla
+  flechaAnterior.addEventListener('click', () => {
+    mostrarCaptura(indiceActual - 1)
+  })
+
+  flechaSiguiente.addEventListener('click', () => {
+    mostrarCaptura(indiceActual + 1)
+  })
+
+  // Flechas del teclado (Escape ya lo cierra el propio dialog)
+  lightbox.addEventListener('keydown', (evento) => {
+    if(capturasActuales.length < 2) return
+
+    if(evento.key === 'ArrowLeft') mostrarCaptura(indiceActual - 1)
+    if(evento.key === 'ArrowRight') mostrarCaptura(indiceActual + 1)
+  })
+
+  /* ---------- 8. LIGHTBOX: CERRAR ---------- */
+  // Con la X
+  botonCerrarLightbox.addEventListener('click', () => {
+    lightbox.close()
+  })
+
+  // Con clic fuera de la imagen
+  lightbox.addEventListener('click', (evento) => {
+    if(evento.target === lightbox) {
+      lightbox.close()
+    }
+  })
+
+  // Al cerrar, el foco vuelve a la miniatura que se estaba viendo
+  lightbox.addEventListener('close', () => {
+    if(capturaQueAbrio) capturaQueAbrio.focus()
+  })
+
 }
 

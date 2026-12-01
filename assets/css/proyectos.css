@@ -411,7 +411,132 @@ body.modal-abierto {
   }
 }
 
-/* 14. MÓVIL: añade esto DENTRO de tu @media (max-width: 768px) existente */
+/* 14. LIGHTBOX Y CAPTURAS */
+.proyectos-lightbox {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+/* Solo con [open] se usa flex. Si pones display sin [open],
+   el dialog se vería siempre */
+.proyectos-lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.proyectos-lightbox::backdrop {
+  background: rgba(5, 16, 16, 0.92);
+}
+
+.caja-lightbox {
+  position: relative;
+  display: flex;
+}
+
+.proyectos-lightbox img {
+  display: block;
+  max-width: 90vw;
+  max-height: 90vh;
+  max-height: 90svh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.proyectos-lightbox-cerrar {
+  position: absolute;
+  top: .75rem;
+  right: .75rem;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: #051010;
+  border: 1px solid var(--pr-color-borde);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.proyectos-lightbox-cerrar span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 2px;
+  background: var(--pr-color-texto);
+}
+
+.proyectos-lightbox-cerrar span:first-child {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.proyectos-lightbox-cerrar span:last-child {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.proyectos-lightbox-cerrar:focus-visible {
+  outline: 2px solid var(--pr-color-texto-rojo);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .proyectos-modal-captura:hover {
+    cursor: zoom-in;
+  }
+}
+
+.proyectos-lightbox-flecha {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 1.1rem;
+  color: var(--pr-color-texto);
+  background: #051010;
+  border: 1px solid var(--pr-color-borde);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: border-color .3s ease;
+}
+
+/* sin esto, el display de arriba pisaría el atributo hidden */
+.proyectos-lightbox-flecha[hidden] {
+  display: none;
+}
+
+.proyectos-lightbox-anterior {
+  left: .75rem;
+}
+
+.proyectos-lightbox-siguiente {
+  right: .75rem;
+}
+
+.proyectos-lightbox-flecha:focus-visible {
+  outline: 2px solid var(--pr-color-texto-rojo);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .proyectos-lightbox-flecha:hover {
+    border-color: var(--pr-color-titulo);
+  }
+}
+
+/* 15. MÓVIL: (max-width: 768px) existente */
 @media (max-width: 768px) {
   .proyectos-modal {
     width: 96vw;
