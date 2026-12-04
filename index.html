@@ -139,6 +139,13 @@
      </div>
     </section>
 
+
+    <!-- ----------------------------------------------------------------------------------------------------------------------------------------------- -->
+    <!-- ----------------------------------------------------------------------------------------------------------------------------------------------- -->
+    <!-- SECCIÓN PROYECTOS -->
+    <!-- SECCIÓN PROYECTOS -->
+    <!-- ----------------------------------------------------------------------------------------------------------------------------------------------- -->
+    <!-- ----------------------------------------------------------------------------------------------------------------------------------------------- -->
     <section id="proyectos" class="proyectos" aria-labelledby="proyectos-titulo">
      <h2 id="proyectos-titulo" class="proyectos-titulo">Proyectos</h2>
      <div class="proyectos-caja">
@@ -224,6 +231,53 @@
         <img>
       </div>
     </dialog>
+
+
+    <!-- ----------------------------------------------------------------------------------------------------------------------------------------------- -->
+    <!-- ----------------------------------------------------------------------------------------------------------------------------------------------- -->
+    <!-- SECCIÓN CONTACTO -->
+    <!-- SECCIÓN CONTACTO -->
+    <!-- ----------------------------------------------------------------------------------------------------------------------------------------------- -->
+    <!-- ----------------------------------------------------------------------------------------------------------------------------------------------- -->
+    <section id="contacto" class="contacto" aria-labelledby="contacto-titulo">
+      <h2 id="contacto-titulo" class="contacto-titulo">Contacto</h2>
+      <div class="contacto-caja">
+        <div class="contacto-info">
+          <p>Estoy disponible para conversar sobre vacantes, proyectos o colaboraciones. 
+          Puedes usar el formulario o contactarme por mis redes.</p>
+          <ul>
+            <li><a href="https://github.com/CruXch" rel="noopener noreferrer" target="_blank" aria-label="GitHub (se abre en una pestaña nueva)">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a></li>
+            
+            <li><a href="#" rel="noopener noreferrer" target="_blank" aria-label="LinkedIn (se abre en una pestaña nueva)" >
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+          </ul>
+        </div>
+        <div class="contacto-form">
+          <form class="contacto-formulario" id="contacto-formulario" action="https://api.web3forms.com/submit" 
+          method="POST" novalidate>
+          <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+
+          <label for="contacto-name">Nombre</label>
+          <input type="text" name="name" id="contacto-name" required autocomplete="name" placeholder="Nombre/Empresa">
+
+          <label for="contacto-email">Correo electrónico</label>
+          <input type="email" name="email" id="contacto-email" required autocomplete="email" placeholder="direccion@email.com">
+
+          <label for="contacto-subject">Asunto</label>
+          <input type="text" name="subject" id="contacto-subject" maxlength="100" placeholder="(Opcional)">
+
+          <label for="contacto-mensaje">Mensaje</label>
+          <textarea name="contacto-mensaje" id="contacto-mensaje" maxlength="1000" required></textarea>
+
+          <input type="checkbox" name="contacto-consentimiento" id="contacto-consentimiento" required>
+          <label for="contacto-consentimiento">Acepto que se use mi mensaje para responderte</label>
+
+          <button type="submit">Enviar</button>
+          </form>          
+        </div>
+      </div>
+    </section>
 
 
    

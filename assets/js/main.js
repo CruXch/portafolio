@@ -239,7 +239,7 @@ if(dialogoModal && listaProyectos) {
       enlaceRepoModal.hidden = true
     }
 
-    // Enlace a la demo: se muestra solo si existe
+    // Enlace al demo: se muestra solo si existe
     if(proyecto.demo) {
       linkDemoModal.href = proyecto.demo
       enlaceDemoModal.hidden = false
