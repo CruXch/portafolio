@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="assets/css/inicio.css">
     <link rel="stylesheet" href="assets/css/sobre-mi.css">
     <link rel="stylesheet" href="assets/css/proyectos.css">
+    <link rel="stylesheet" href="assets/css/contacto.css">
   </head>
   <body>
     
@@ -242,40 +243,72 @@
     <section id="contacto" class="contacto" aria-labelledby="contacto-titulo">
       <h2 id="contacto-titulo" class="contacto-titulo">Contacto</h2>
       <div class="contacto-caja">
+
         <div class="contacto-info">
-          <p>Estoy disponible para conversar sobre vacantes, proyectos o colaboraciones. 
+          <p>Estoy disponible para conversar sobre vacantes, proyectos o colaboraciones.
           Puedes usar el formulario o contactarme por mis redes.</p>
-          <ul>
-            <li><a href="https://github.com/CruXch" rel="noopener noreferrer" target="_blank" aria-label="GitHub (se abre en una pestaña nueva)">
-            <i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a></li>
-            
-            <li><a href="#" rel="noopener noreferrer" target="_blank" aria-label="LinkedIn (se abre en una pestaña nueva)" >
-            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
+          <ul class="contacto-redes">
+            <li>
+              <a href="#" rel="noopener noreferrer" target="_blank" aria-label="LinkedIn (se abre en una pestaña nueva)">
+                <i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+            </li>
+            <li>
+              <a href="https://github.com/CruXch" rel="noopener noreferrer" target="_blank" aria-label="GitHub (se abre en una pestaña nueva)">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
+            </li>
           </ul>
         </div>
+
         <div class="contacto-form">
-          <form class="contacto-formulario" id="contacto-formulario" action="https://api.web3forms.com/submit" 
-          method="POST" novalidate>
-          <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+          <form class="contacto-formulario" id="contacto-formulario"
+                action="https://api.web3forms.com/submit" method="POST" novalidate>
 
-          <label for="contacto-name">Nombre</label>
-          <input type="text" name="name" id="contacto-name" required autocomplete="name" placeholder="Nombre/Empresa">
+            <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
 
-          <label for="contacto-email">Correo electrónico</label>
-          <input type="email" name="email" id="contacto-email" required autocomplete="email" placeholder="direccion@email.com">
+            <!-- Honeypot: oculto con CSS (no display:none) -->
+            <div class="contacto-botcheck" aria-hidden="true">
+              <input type="checkbox" name="botcheck" id="contacto-botcheck" tabindex="-1" autocomplete="off">
+            </div>
 
-          <label for="contacto-subject">Asunto</label>
-          <input type="text" name="subject" id="contacto-subject" maxlength="100" placeholder="(Opcional)">
+            <div class="contacto-campo">
+              <label for="contacto-name">Nombre o empresa <span aria-hidden="true">*</span></label>
+              <input type="text" name="name" id="contacto-name" required autocomplete="name"
+                    aria-describedby="contacto-name-error">
+              <p class="contacto-error" id="contacto-name-error"></p>
+            </div>
 
-          <label for="contacto-mensaje">Mensaje</label>
-          <textarea name="contacto-mensaje" id="contacto-mensaje" maxlength="1000" required></textarea>
+            <div class="contacto-campo">
+              <label for="contacto-email">Correo electrónico <span aria-hidden="true">*</span></label>
+              <input type="email" name="email" id="contacto-email" required autocomplete="email"
+                    placeholder="direccion@email.com" aria-describedby="contacto-email-error">
+              <p class="contacto-error" id="contacto-email-error"></p>
+            </div>
 
-          <input type="checkbox" name="contacto-consentimiento" id="contacto-consentimiento" required>
-          <label for="contacto-consentimiento">Acepto que se use mi mensaje para responderte</label>
+            <div class="contacto-campo">
+              <label for="contacto-subject">Asunto (opcional)</label>
+              <input type="text" name="subject" id="contacto-subject" maxlength="100">
+            </div>
 
-          <button type="submit">Enviar</button>
-          </form>          
+            <div class="contacto-campo">
+              <label for="contacto-mensaje">Mensaje <span aria-hidden="true">*</span></label>
+              <textarea name="message" id="contacto-mensaje" maxlength="1000" required
+                        aria-describedby="contacto-mensaje-error"></textarea>
+              <p class="contacto-error" id="contacto-mensaje-error"></p>
+            </div>
+
+            <div class="contacto-campo contacto-consentimiento">
+              <input type="checkbox" name="consentimiento" id="contacto-consentimiento" required
+                    aria-describedby="contacto-consentimiento-error">
+              <label for="contacto-consentimiento">Acepto que se use mi mensaje para responderte</label>
+              <p class="contacto-error" id="contacto-consentimiento-error"></p>
+            </div>
+
+            <button type="submit" class="contacto-boton">Enviar mensaje</button>
+
+            <p class="contacto-estado" id="contacto-estado" role="status" aria-live="polite"></p>
+          </form>
         </div>
+
       </div>
     </section>
 
