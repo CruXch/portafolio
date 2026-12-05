@@ -26,16 +26,16 @@
   max-width: 1140px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
+  grid-template-columns: 1fr 1fr;
   gap: 4rem;
   align-items: start;
 }
 
 /* ----- Columna izquierda ----- */
 .contacto-info p {
-  font-size: 1.15rem;
-  line-height: 1.7;
-  margin: 0 0 2rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  margin: 0 0 3rem;
 }
 
 .contacto-redes {
@@ -51,37 +51,42 @@
 .contacto-redes a {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1rem;
   min-height: 44px;
   padding: 0.5rem 1rem;
   color: var(--co-texto);
   text-decoration: none;
-  background: transparent;
+  background: var(--co-fondo);
   border: 1px solid var(--co-borde);
   border-radius: var(--co-radio);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: border .3s ease, color .3s ease;
 }
 
 .contacto-redes i {
-  font-size: 1.25rem;
-  color: var(--co-rojo);
+  font-size: 2rem;
+  color: var(--co-texto);
+  transition: color .3s ease;
+}
+
+.contacto-redes li a i {
+  color: inherit;
 }
 
 /* ----- Formulario ----- */
 .contacto-formulario {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 
 .contacto-campo {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
 
 .contacto-campo label {
-  font-size: 1rem;
+  font-size: 1.25rem;
   color: var(--co-texto);
 }
 
@@ -89,10 +94,10 @@
 .contacto-campo input[type="email"],
 .contacto-campo textarea {
   min-height: 44px;
-  padding: 0.6rem 0.9rem;
+  padding: 0.5rem 1rem;
   font: inherit;
   color: var(--co-texto);
-  background: transparent;
+  background: var(--co-fondo);
   border: 1px solid var(--co-borde);
   border-radius: var(--co-radio);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
@@ -113,7 +118,7 @@
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
-  column-gap: 0.75rem;
+  column-gap: 0.5rem;
 }
 
 .contacto-consentimiento input[type="checkbox"] {
@@ -130,7 +135,7 @@
 /* Errores: texto + icono, nunca solo color */
 .contacto-error {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--co-rojo);
 }
 
@@ -161,14 +166,16 @@
 .contacto-boton {
   align-self: flex-start;
   min-height: 44px;
-  padding: 0.6rem 2rem;
+  padding: 1rem 5rem;
+  margin: auto;
   font: inherit;
+  font-size: 1.25rem;
   color: var(--co-texto);
   background: transparent;
-  border: 1px solid var(--co-rojo);
+  border: 1px solid var(--co-texto);
   border-radius: var(--co-radio);
   cursor: pointer;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.3s ease, color 0.3s ease;
 }
 
 .contacto-boton:disabled {
@@ -204,9 +211,17 @@
   .contacto-campo input[type="email"]:hover,
   .contacto-campo textarea:hover,
   .contacto-boton:not(:disabled):hover {
-    border-color: var(--co-fondo);
-    box-shadow: 0 0 14px rgba(149, 51, 51, 0.35);
+    border-color: var(--co-titulo);
   }
+
+  .contacto-redes li a:hover {
+    color: var(--co-titulo);
+  }
+
+  .contacto-boton:hover {
+  color: var(--co-titulo);
+  }
+
 }
 
 /* ===== MÓVIL (único @media, al final de todo el CSS) ===== */
