@@ -1,4 +1,18 @@
-/* ===== CONTACTO ===== */
+/* ==========================================================================
+   Contacto– David Pérez
+   Estructura del archivo:
+   1. VARIABLES CON .CONTACTO
+   2. CAJA Y TITULO
+   3. COLUMNA IZQUIERDA 
+   4. COLUMNA DERECHA
+   5. HOVER
+   6. MOVIL max-width: 768px
+   ========================================================================== */
+
+
+/* ===== .CONTACTO: Solo aplica al section con este ID, con :root aplicaria a todo el document
+  por eso si lo pongo :root habria problemas con el archivo en general  ===== */
+/* 1. VARIABLES CON .CONTACTO ------------------------------------------------------------ */
 .contacto {
   --co-fondo: #051010;
   --co-texto: #E4E4E7;
@@ -13,6 +27,8 @@
   font-family: "Afacad", sans-serif;
 }
 
+
+/* 2. CAJA Y TITULO ------------------------------------------------------------ */
 .contacto-titulo {
   font-family: "Bellefair", serif;
   font-size: clamp(2.5rem, 5vw, 3.5rem);
@@ -31,7 +47,8 @@
   align-items: start;
 }
 
-/* ----- Columna izquierda ----- */
+
+/* 3. COLUMNA IZQUIERDA ------------------------------------------------------------ */
 .contacto-info p {
   font-size: 1.25rem;
   line-height: 1.5;
@@ -72,7 +89,7 @@
   color: inherit;
 }
 
-/* ----- Formulario ----- */
+/* 4. COLUMNA DERECHA ------------------------------------------------------------ */
 .contacto-formulario {
   display: flex;
   flex-direction: column;
@@ -153,7 +170,7 @@
   border-color: var(--co-rojo);
 }
 
-/* Honeypot: fuera de la vista, sin display:none */
+/* Honeypot para evitar bots: fuera de la vista, sin display:none */
 .contacto-botcheck {
   position: absolute;
   left: -9999px;
@@ -204,7 +221,8 @@
   outline-offset: 3px;
 }
 
-/* Hover: el borde "se apaga" con un acento tenue */
+
+/* 5. HOVER ------------------------------------------------------------ */
 @media (hover: hover) {
   .contacto-redes a:hover,
   .contacto-campo input[type="text"]:hover,
@@ -224,7 +242,8 @@
 
 }
 
-/* ===== MÓVIL (único @media, al final de todo el CSS) ===== */
+
+/* 6. MOVIL max-width: 768px ------------------------------------------------------------ */
 @media (max-width: 768px) {
   .contacto {
     padding: 4rem 1.25rem;
