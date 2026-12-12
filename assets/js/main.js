@@ -345,3 +345,86 @@ if(dialogoModal && listaProyectos) {
 
 }
 
+
+
+//-----------------------------------------------------------------------------------------------------------//
+//-----------------------------------------------------------------------------------------------------------//
+//~~~CONTACTO
+//-----------------------------------------------------------------------------------------------------------//
+//-----------------------------------------------------------------------------------------------------------//
+
+const contactoFormulario = document.getElementById('contacto-formulario')
+const contactoName = contactoFormulario.querySelector('#contacto-name')
+const contactoNameError = contactoFormulario.querySelector('#contacto-name-error')
+const contactoEmail = contactoFormulario.querySelector('#contacto-email')
+const contactoEmailError = contactoFormulario.querySelector('#contacto-email-error')
+const contactoMensaje = contactoFormulario.querySelector('#contacto-mensaje')
+const contactoMensajeError = contactoFormulario.querySelector('#contacto-mensaje-error')
+const contactoConsentimiento = contactoFormulario.querySelector('#contacto-consentimiento')
+const contactoConsentimientoError = contactoFormulario.querySelector('#contacto-consentimiento-error')
+const contactoBoton = contactoFormulario.querySelector('#contacto-boton')
+const contactoEstado = contactoFormulario.querySelector('#contacto-estado')
+const contactoErrores = contactoFormulario.querySelectorAll('.contacto-error')
+const contactoCampos = [contactoName, contactoEmail, contactoMensaje, contactoConsentimiento]
+
+
+contactoFormulario.addEventListener('submit', async (evento) => {
+
+  // Evita que la página se recargue al enviar el formulario.
+  evento.preventDefault()
+
+  // Recorre todos los elementos de contactoErrores y limpia su contenido de texto.
+  contactoErrores.forEach(error => {
+    error.textContent = ''
+  })
+
+  // Recorre todos los elementos de contactoCampos y quita el aria-invalid que aparece cuando se 
+  // genera un error anterior, esto para que al darle al boton de enviar otra vez no lleve el viejo error.
+  contactoCampos.forEach(campo => {
+    campo.removeAttribute('aria-invalid')
+  })
+
+  //Limpia el campo de estado de error del formulario y quita la clase que lo hace visible
+  contactoEstado.textContent = ''
+  contactoEstado.classList.remove('contacto-estado--error')
+
+  // En este arreglo se guardarán los campos que presenten errores
+  let camposConError = []
+
+  // Esta función muestra que campo tiene error, muestra el texto error, agrega aria-invalid
+  // y pone ese campo en el arreglo de arriba
+  const mostrarError = (campo, elementoError, texto) => {
+    elementoError.textContent = texto
+    campo.setAttribute('aria-invalid', 'true')
+    camposConError.push(campo)
+  }
+
+  // Validación de que el campo name no esté vacio
+  if(contactoName.value.trim() === ''){
+    mostrarError(contactoName, contactoNameError, 'Escribe tu nombre o el de tu empresa')
+  }
+    
+  // Validación de que el campo email no esté vacio o invalido
+  if(contactoEmail.checkValidity() === false){
+    mostrarError(contactoEmail, contactoEmailError, 'Escribe un correo válido')
+  }
+  
+  // Validación de que el campo mensaje no esté vacio
+  if(contactoMensaje.value.trim() === ''){
+    mostrarError(contactoMensaje, contactoMensajeError, 'Escribe un mensaje')
+  }
+  
+  // Validación de que el campo consentiemiento no esté sin marcar
+  if(contactoConsentimiento.checked === false){
+    mostrarError(contactoConsentimiento, contactoConsentimientoError, 'Debes aceptar para poder enviar el mensaje')
+  }
+
+  // Validación de que si hay campos con errores, entonces no se envie el formulario 
+  // El return hace eso, ademas se enfocará en el primer campo con el error visible del arreglo
+  // Por este motivo si hay un campo de los anteriores con error entonces el formulario no se envia 
+  // y le muestra al usuario cual es el campo con el error.
+  if(camposConError.length > 0){
+    camposConError[0].focus()
+    return
+  }
+})

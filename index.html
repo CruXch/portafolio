@@ -263,7 +263,7 @@
           <form class="contacto-formulario" id="contacto-formulario"
                 action="https://api.web3forms.com/submit" method="POST" novalidate>
 
-            <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+            <input type="hidden" name="access_key" value="9139231d-94c0-4aaf-bdb6-8c5f34d40b0b">
 
             <!-- Honeypot: oculto con CSS (no display:none) -->
             <div class="contacto-botcheck" aria-hidden="true">
@@ -273,7 +273,7 @@
             <div class="contacto-campo">
               <label for="contacto-name">Nombre o empresa <span aria-hidden="true">*</span></label>
               <input type="text" name="name" id="contacto-name" required autocomplete="name"
-                    aria-describedby="contacto-name-error">
+                    placeholder="Juan López" aria-describedby="contacto-name-error">
               <p class="contacto-error" id="contacto-name-error"></p>
             </div>
 
@@ -303,7 +303,7 @@
               <p class="contacto-error" id="contacto-consentimiento-error"></p>
             </div>
 
-            <button type="submit" class="contacto-boton">Enviar mensaje</button>
+            <button type="submit" class="contacto-boton" id="contacto-boton">Enviar mensaje</button>
 
             <p class="contacto-estado" id="contacto-estado" role="status" aria-live="polite"></p>
           </form>
