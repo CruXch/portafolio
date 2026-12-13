@@ -426,5 +426,43 @@ contactoFormulario.addEventListener('submit', async (evento) => {
   if(camposConError.length > 0){
     camposConError[0].focus()
     return
+  } 
+
+  // Con estas dos lineas primero se desactiva el botón para que no hayan multiples envios
+  // La segunda se encarga de mostrar el mensaje al momento de oprimir el botón y se envian los datos
+  contactoBoton.disabled = true
+  contactoEstado.textContent = 'Enviando...'
+
+  //Guardamos los datos del formulario enviado dentro de una constante
+  const datos = new FormData(contactoFormulario)
+  /* Asi se prueba que los datos del formulario se guardaron en 'datos'
+  console.log([...datos]) */
+
+  try {
+    const respuesta = await fetch(contactoFormulario.action, {
+    method: 'POST',
+    body: datos
+  })
+
+  const resultado = await respuesta.json()
+  
+  if(respuesta.ok && resultado.success){
+    contactoEstado.textContent = 'Mensaje enviado. Gracias por escribirme'
+    contactoFormulario.reset()
+  } else {
+    contactoEstado.textContent = 'No se pudo enviar el mensaje. Inténtalo de nuevo en unos minutos'
+    contactoEstado.classList.add('contacto-estado--error')
   }
+  }
+
+  catch(error) {
+    contactoEstado.textContent = 'No se pudo enviar el mensaje. Inténtalo de nuevo en unos minutos'
+    contactoEstado.classList.add('contacto-estado--error')
+  }
+
+  finally {
+    contactoBoton.disabled = false
+  }
+  
+
 })
