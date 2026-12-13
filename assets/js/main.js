@@ -438,6 +438,7 @@ contactoFormulario.addEventListener('submit', async (evento) => {
   /* Asi se prueba que los datos del formulario se guardaron en 'datos'
   console.log([...datos]) */
 
+  //Se intenta el siguiente proceso
   try {
     const respuesta = await fetch(contactoFormulario.action, {
     method: 'POST',
@@ -448,6 +449,8 @@ contactoFormulario.addEventListener('submit', async (evento) => {
   
   if(respuesta.ok && resultado.success){
     contactoEstado.textContent = 'Mensaje enviado. Gracias por escribirme'
+
+    //El formulario se resetea, los inputs vuelven a su estado inicial
     contactoFormulario.reset()
   } else {
     contactoEstado.textContent = 'No se pudo enviar el mensaje. Inténtalo de nuevo en unos minutos'
@@ -455,14 +458,30 @@ contactoFormulario.addEventListener('submit', async (evento) => {
   }
   }
 
+  // Si hay error sucede esto
   catch(error) {
     contactoEstado.textContent = 'No se pudo enviar el mensaje. Inténtalo de nuevo en unos minutos'
     contactoEstado.classList.add('contacto-estado--error')
   }
 
+  // Paso final, ocurre haya error o no
   finally {
+    //El boton de enviar vuelve a activarse
     contactoBoton.disabled = false
   }
   
 
 })
+
+
+
+//-----------------------------------------------------------------------------------------------------------//
+//-----------------------------------------------------------------------------------------------------------//
+//~~~CONTACTO
+//-----------------------------------------------------------------------------------------------------------//
+//-----------------------------------------------------------------------------------------------------------//
+
+const footerFecha = document.querySelector('.footer-texto')
+const footerano = new Date().getFullYear()
+footerFecha.textContent = `©${footerano} David Fernando Pérez Ortiz · Desarrollador de Software ·`
+ 

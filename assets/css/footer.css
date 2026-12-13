@@ -1,0 +1,37 @@
+/* ===== FOOTER ===== */
+.footer {
+  --ft-fondo: #051010;
+  --ft-texto: #E4E4E7;
+  --ft-borde: #8E949B;
+
+  padding: 2rem 1.5rem;
+  background: var(--ft-fondo);
+  color: var(--ft-texto);
+  border-top: 3px solid var(--ft-borde);
+  font-family: "Afacad", sans-serif;
+}
+
+.footer-caja {
+  max-width: 1140px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer-texto {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+
+@media (max-width: 768px){
+  .footer {
+  padding: 1.5rem 1.25rem;
+  }
+
+  .footer-texto {
+  font-size: 1rem;
+  }
+}
+
+  

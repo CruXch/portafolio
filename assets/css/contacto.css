@@ -212,6 +212,10 @@
   color: var(--co-rojo);
 }
 
+.label-consentimiento a {
+  color: var(--co-rojo);
+}
+
 /* Foco visible en todo */
 .contacto a:focus-visible,
 .contacto input:focus-visible,
